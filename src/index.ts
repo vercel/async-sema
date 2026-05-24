@@ -193,6 +193,12 @@ export class Sema {
 	}
 
 	release(token?: any): void {
+		if (this.waiting.length === 0 && this.free.length >= this.nrTokens) {
+			throw new Error(
+				'Sema#release() was called more times than Sema#acquire()'
+			);
+		}
+
 		this.releaseEmitter.emit('release', this.noTokens ? '1' : token);
 	}
 
