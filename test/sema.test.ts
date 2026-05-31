@@ -41,6 +41,16 @@ test('tryAcquire returns undefined', async () => {
 	expect(s.tryAcquire()).toBeUndefined();
 });
 
+test('pause/resume hooks must be provided together', () => {
+	const pauseFn = jest.fn();
+	const resumeFn = jest.fn();
+	const errorMessage = 'pauseFn and resumeFn must be both set for pausing';
+
+	expect(() => new Sema(1, { pauseFn })).toThrow(errorMessage);
+	expect(() => new Sema(1, { resumeFn })).toThrow(errorMessage);
+	expect(() => new Sema(1, { pauseFn, resumeFn })).not.toThrow();
+});
+
 test('Pausing works', () => {
 	const pauseFn = jest.fn();
 	const resumeFn = jest.fn();
